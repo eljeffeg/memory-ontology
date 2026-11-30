@@ -13,10 +13,10 @@
     a owl:Ontology ;
     rdfs:label "Agent Memory Ontology"@en ;
     dcterms:title "Agent Memory Ontology"@en ;
-    dcterms:description "Memory-only terms for agent-memory records stored as temporal assertions."@en ;
+    dcterms:description "Terms for session lineage and agent-memory records stored as temporal assertions."@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
-    owl:versionIRI <http://nova.dev/memory/0.2.0> ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionIRI <http://nova.dev/memory/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "memory" ;
     vann:preferredNamespaceUri "http://nova.dev/memory#" ;
@@ -90,6 +90,24 @@ memory:session
     memory:factReading "A memory record has session Session."@en ;
     rdfs:comment "When the session is absent, that absence is part of exact identity. A shared read does not treat a missing session as a filter."@en ;
     rdfs:domain memory:TemporalAssertion ;
+    rdfs:range memory:Session .
+
+memory:parentSession
+    a owl:ObjectProperty ;
+    rdfs:label "parent session"@en ;
+    skos:definition "The direct parent session of a child session."@en ;
+    memory:factReading "Session has parent session Parent."@en ;
+    rdfs:comment "Optional; a session without a parent is a root. A spawn decision in the parent session records why the child was started and what evidence it used."@en ;
+    rdfs:domain memory:Session ;
+    rdfs:range memory:Session ;
+    owl:inverseOf memory:childSession .
+
+memory:childSession
+    a owl:ObjectProperty ;
+    rdfs:label "child session"@en ;
+    skos:definition "A direct child session."@en ;
+    memory:factReading "Session has child session Child."@en ;
+    rdfs:domain memory:Session ;
     rdfs:range memory:Session .
 
 memory:application
@@ -354,7 +372,7 @@ memory:SpawnDecision
     rdfs:label "Spawn decision"@en ;
     skos:prefLabel "Spawn decision"@en ;
     skos:definition "A decision to start a new session."@en ;
-    rdfs:comment "memory:target names the new memory:Session. memory:evidence cites the episodes the session starts from. Records in the new session can cite this decision."@en .
+    rdfs:comment "memory:target names the new memory:Session. When the decision belongs to the parent session, memory:session identifies that parent and the target's memory:parentSession links the child directly. memory:evidence cites the episodes the session starts from. Records in the new session can cite this decision."@en .
 
 memory:ActionDecision
     a skos:Concept ;

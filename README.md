@@ -10,13 +10,13 @@ These RDF vocabularies and SHACL shapes describe temporal assertions, agent memo
 | --- | --- | --- |
 | [temporal.ttl](ontologies/temporal.ttl) | Valid time, recorded time, graph scope, and supersession for an assertion. | `http://nova.dev/temporal#` |
 | [temporal-shapes.shacl.ttl](ontologies/temporal-shapes.shacl.ttl) | SHACL constraints for temporal assertions. | `http://nova.dev/temporal#` |
-| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for episodes, beliefs, procedures, proposals, retractions, and generated session and topic briefs. Uses the shared temporal vocabulary. | `http://nova.dev/memory#` |
+| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for sessions and their lineage, episodes, beliefs, procedures, proposals, retractions, and generated briefs. Uses the shared temporal vocabulary. | `http://nova.dev/memory#` |
 | [memory-shapes.shacl.ttl](ontologies/memory-shapes.shacl.ttl) | SHACL constraints for memory records and their relationships. | `http://nova.dev/memory#` |
 | [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `http://nova.dev/work#` |
 | [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `http://nova.dev/software#` |
 | [answer-evidence-shapes.ttl](ontologies/answer-evidence-shapes.ttl) | SHACL constraints for cited answer evidence and inferred-evidence derivations, not for the underlying domain data. | `http://nova.dev/ns/answer-evidence#` |
 
-The four ontology files include labels, definitions, and further modeling notes. All four declare version `0.2.0`. The namespace IRIs identify vocabulary terms; they are not a guarantee that an ontology can be downloaded from those addresses.
+The four ontology files include labels, definitions, and further modeling notes. They are versioned independently: `memory.ttl` is `0.3.0`; `temporal.ttl`, `work.ttl`, and `software.ttl` are `0.2.0`. The namespace IRIs identify vocabulary terms; they are not a guarantee that an ontology can be downloaded from those addresses.
 
 ## Getting started
 
@@ -97,6 +97,8 @@ ex:belief-1 a temporal:TemporalAssertion ;
 ```
 
 A decision is an episode with `memory:episodeType memory:Decision` or a narrower type: `RouteDecision` (hand work to an agent), `SpawnDecision` (start a session), or `ActionDecision` (an effect outside memory). The narrower types name what was chosen with `memory:target` and cite the episodes or beliefs they rest on, never a brief. An action decision also names its `memory:policy`. `memory:agent` is the deciding agent; give that agent `prov:actedOnBehalfOf` for the accountable person. Running the action stays in the system that executes it. A later episode that reports the result cites the decision with `memory:evidence`.
+
+A `memory:Session` is an identity partition for records, not an execution activity. A child session optionally names its direct parent with `memory:parentSession`; `memory:childSession` is the inverse. A spawn decision stored in the parent session targets the child, preserving the reason and evidence for starting it. Root sessions omit `memory:parentSession`. The lineage shapes require explicit session types, allow at most one parent, and reject cycles; when a spawn decision names its parent session, its target must link back to that parent.
 
 Not every tool use is a decision. A read-only call, such as a search or fetch, is just a `memory:Tool` episode. Record an `ActionDecision` when a call, including an MCP tool call, has effects outside memory. Record a `RouteDecision` when work goes to a separate agent, such as an MCP server that runs its own agent (`prov:SoftwareAgent`). Loading a skill is not a decision: a skill is instructions the agent follows, not an agent or an action.
 
