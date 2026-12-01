@@ -14,7 +14,6 @@ These RDF vocabularies and SHACL shapes describe temporal assertions, agent memo
 | [memory-shapes.shacl.ttl](ontologies/memory-shapes.shacl.ttl) | SHACL constraints for memory records and their relationships. | `https://w3id.org/agent-memory/memory#` |
 | [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `https://w3id.org/agent-memory/work#` |
 | [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `https://w3id.org/agent-memory/software#` |
-| [answer-evidence-shapes.ttl](ontologies/answer-evidence-shapes.ttl) | SHACL constraints for cited answer evidence and inferred-evidence derivations, not for the underlying domain data. | `http://nova.dev/ns/answer-evidence#` |
 
 The four ontology files include labels, definitions, and further modeling notes. All four are at version `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag.
 
@@ -104,7 +103,7 @@ Not every tool use is a decision. A read-only call, such as a search or fetch, i
 
 ## Validation
 
-Load `temporal-shapes.shacl.ttl` to check temporal assertions. To check memory records, load **both** temporal and memory shape files: the memory shapes do not invoke the temporal shapes automatically. Include referenced records in the validation data when checking relationships such as evidence and supersession. A decision's target needs its type in the data: a `prov:Agent` for a route and a `memory:Session` for a spawn. If the type is missing, the decision fails validation. The answer-evidence shapes are a separate validation set.
+Load `temporal-shapes.shacl.ttl` to check temporal assertions. To check memory records, load **both** temporal and memory shape files: the memory shapes do not invoke the temporal shapes automatically. Include referenced records in the validation data when checking relationships such as evidence and supersession. A decision's target needs its type in the data: a `prov:Agent` for a route and a `memory:Session` for a spawn. If the type is missing, the decision fails validation.
 
 SHACL validation is not a substitute for all application checks. For example, the temporal shapes cannot require the object of `rdf:reifies` to be a triple term, and timestamp comparisons depend on validator support for `xsd:dateTimeStamp`. Nova does not run the temporal and memory shapes on its memory write path. See the comments in each shape file for further limits.
 
