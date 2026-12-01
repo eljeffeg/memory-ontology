@@ -1,4 +1,4 @@
-@prefix work: <http://nova.dev/work#> .
+@prefix work: <https://w3id.org/agent-memory/work#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -9,18 +9,18 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://nova.dev/work#>
+<https://w3id.org/agent-memory/work#>
     a owl:Ontology ;
     rdfs:label "Work Ontology"@en ;
     dcterms:title "Work Ontology"@en ;
     dcterms:description "A small upper vocabulary for agents, artifacts, work items, changes, and topics. Memory records and time stay outside this file."@en ;
     dcterms:issued "2026-11-04"^^xsd:date ;
-    owl:versionIRI <http://nova.dev/work/0.2.0> ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionIRI <https://w3id.org/agent-memory/work/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "work" ;
-    vann:preferredNamespaceUri "http://nova.dev/work#" ;
-    rdfs:seeAlso <http://nova.dev/temporal#> , <http://www.w3.org/ns/prov#> , <http://se-on.org/> , <http://purl.obolibrary.org/obo/swo.owl> , <https://schema.org/> ;
+    vann:preferredNamespaceUri "https://w3id.org/agent-memory/work#" ;
+    rdfs:seeAlso <https://w3id.org/agent-memory/temporal#> , <http://www.w3.org/ns/prov#> , <http://se-on.org/> , <http://purl.obolibrary.org/obo/swo.owl> , <https://schema.org/> ;
     rdfs:comment "Subclass, inverse, domain, and range infer additional facts. They do not reject a second value, an unknown status, or a dangling object. This vocabulary declares no owl:FunctionalProperty and no owl:imports."@en ;
     skos:editorialNote "work:partOf and work:dependsOn are transitive. That inference runs in an RL profile. QL still uses the asserted triple and its inverse. work:dependsOn is not a confirm-policy functional predicate."@en ;
     skos:editorialNote "Person, Organization, Product, Project, Place, Event, Document, and Concept are the broad entity classes. Every extracted entity gets one of them or Artifact, WorkItem, or Change. A domain vocabulary such as software adds narrower subclasses."@en ;

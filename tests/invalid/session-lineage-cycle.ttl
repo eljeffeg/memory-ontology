@@ -1,5 +1,5 @@
 # expect: Session lineage must not contain cycles.
-@prefix memory: <http://nova.dev/memory#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
 @prefix ex: <https://example.org/> .
 
 ex:session-1 a memory:Session ;

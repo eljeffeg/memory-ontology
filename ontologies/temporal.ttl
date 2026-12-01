@@ -1,5 +1,5 @@
-@prefix temporal: <http://nova.dev/temporal#> .
-@prefix memory: <http://nova.dev/memory#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -8,18 +8,18 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://nova.dev/temporal#>
+<https://w3id.org/agent-memory/temporal#>
     a owl:Ontology ;
     rdfs:label "Temporal assertion vocabulary"@en ;
     dcterms:title "Temporal assertion vocabulary"@en ;
     dcterms:description "Valid time, transaction time, and supersession for one temporal assertion. Domain data and agent memory share these terms. Memory-only terms live in a separate vocabulary."@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
-    owl:versionIRI <http://nova.dev/temporal/0.2.0> ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionIRI <https://w3id.org/agent-memory/temporal/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "temporal" ;
-    vann:preferredNamespaceUri "http://nova.dev/temporal#" ;
-    rdfs:seeAlso <http://nova.dev/memory#> ;
+    vann:preferredNamespaceUri "https://w3id.org/agent-memory/temporal#" ;
+    rdfs:seeAlso <https://w3id.org/agent-memory/memory#> ;
     rdfs:comment "A record is a temporal:TemporalAssertion that refers to one triple, with rdf:reifies and a triple term or with rdf:subject, rdf:predicate, and rdf:object. A temporal:Closure is the one exception: it ends a record and refers to no triple. A later record is a new resource. It points at the closed record with temporal:supersedes and names the clock it closes with temporal:closes. The superseding record is the closing record: it has its own recorded time and agent, and it is the source of the earlier record's end. An end is never a fact recorded about the earlier record. temporal:validUntil or temporal:recordedUntil on the earlier record is a stored copy of the end, derived from the closing record's start. A query as of recorded time t derives ends only from closing records recorded at or before t, and ignores a stored copy whose closing record was recorded after t."@en ;
     rdfs:comment "Valid time is when the statement holds in the world. The stored interval is temporal:validFrom and temporal:validUntil: half-open, xsd:dateTimeStamp. An instant uses temporal:validAt and does not also carry the interval. A world change closes valid time. The earlier statement was true until validUntil, and it remains the answer to what was true at a time inside that interval."@en ;
     rdfs:comment "Transaction time is when the store held the record. temporal:recordedFrom and temporal:recordedUntil are the portable datetime spelling of that interval. A store whose native transaction log is a commit sequence may omit the literals. The sequence is the transaction time. Its RDF form is temporal:recordedSequence and temporal:recordedUntilSequence. Do not invent a second caller-supplied clock to fill the datetime literals. An RDF export of the triples alone does not carry that sequence. A portable export includes either temporal:recordedFrom and temporal:recordedUntil, or temporal:recordedSequence and temporal:recordedUntilSequence. An RDF export of a store whose transaction time is a commit sequence must include these integers. recordedUntilSequence stays absent while the recorded interval is open, same as recordedUntil. A correction of a mistake closes transaction time."@en ;

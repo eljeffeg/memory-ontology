@@ -5,8 +5,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix temporal: <http://nova.dev/temporal#> .
-@prefix memory: <http://nova.dev/memory#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
 @prefix ex: <https://example.org/> .
 
 ex:episode-1 a temporal:TemporalAssertion ;

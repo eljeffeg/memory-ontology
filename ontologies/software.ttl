@@ -1,5 +1,5 @@
-@prefix software: <http://nova.dev/software#> .
-@prefix work: <http://nova.dev/work#> .
+@prefix software: <https://w3id.org/agent-memory/software#> .
+@prefix work: <https://w3id.org/agent-memory/work#> .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix woc: <http://rdf.webofcode.org/woc/> .
 @prefix schema: <https://schema.org/> .
@@ -11,17 +11,17 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://nova.dev/software#>
+<https://w3id.org/agent-memory/software#>
     a owl:Ontology ;
     rdfs:label "Software Work Ontology"@en ;
     dcterms:title "Software Work Ontology"@en ;
     dcterms:description "Software classes under the work vocabulary. Repositories align to DOAP. Code structure is recognized, not imported."@en ;
     dcterms:issued "2026-11-04"^^xsd:date ;
-    owl:versionIRI <http://nova.dev/software/0.2.0> ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionIRI <https://w3id.org/agent-memory/software/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "software" ;
-    vann:preferredNamespaceUri "http://nova.dev/software#" ;
+    vann:preferredNamespaceUri "https://w3id.org/agent-memory/software#" ;
     rdfs:seeAlso work: , doap: , woc: , schema:SoftwareSourceCode , <https://codemeta.github.io/> ;
     rdfs:comment "Session facts use the local properties. doap:name, doap:shortdesc, doap:homepage, doap:repository, and doap:programming-language describe a project catalog card. A caller who already has those triples may keep them. Memory proposals use rdfs:label or skos:prefLabel for the name a person says."@en ;
     rdfs:comment "A file IRI is chosen by the caller and distinguishes repository plus path. A package IRI distinguishes its coordinates. An issue IRI is its URL. The same path in two repositories is two IRIs. This vocabulary does not mint IRIs."@en ;
