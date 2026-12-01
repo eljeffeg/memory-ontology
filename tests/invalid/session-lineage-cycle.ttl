@@ -1,0 +1,9 @@
+# expect: Session lineage must not contain cycles.
+@prefix memory: <http://nova.dev/memory#> .
+@prefix ex: <https://example.org/> .
+
+ex:session-1 a memory:Session ;
+    memory:parentSession ex:session-2 .
+
+ex:session-2 a memory:Session ;
+    memory:parentSession ex:session-1 .

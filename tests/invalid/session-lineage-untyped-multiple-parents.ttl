@@ -1,0 +1,9 @@
+# expect: A session has at most one parent session.
+# expect: A session with lineage is typed memory:Session.
+@prefix memory: <http://nova.dev/memory#> .
+@prefix ex: <https://example.org/> .
+
+ex:child memory:parentSession ex:parent-1, ex:parent-2 .
+
+ex:parent-1 a memory:Session .
+ex:parent-2 a memory:Session .

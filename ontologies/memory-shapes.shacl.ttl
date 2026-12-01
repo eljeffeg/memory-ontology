@@ -249,6 +249,51 @@ memory:ActionDecisionPolicyShape
         [ sh:path memory:policy ; sh:minCount 1 ]
     ) .
 
+memory:SessionLineagePrefixes
+    sh:declare [
+        sh:prefix "memory" ;
+        sh:namespace "http://nova.dev/memory#"^^xsd:anyURI ;
+    ] .
+
+memory:SessionLineageShape
+    a sh:NodeShape ;
+    sh:targetClass memory:Session ;
+    sh:targetSubjectsOf memory:parentSession, memory:childSession ;
+    sh:targetObjectsOf memory:childSession ;
+    rdfs:label "Session lineage"@en ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue memory:Session ;
+        sh:message "A session with lineage is typed memory:Session."@en ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( memory:parentSession [ sh:inversePath memory:childSession ] ) ] ;
+        sh:maxCount 1 ;
+        sh:message "A session has at most one parent session."@en ;
+    ] ;
+    sh:property [
+        sh:path memory:parentSession ;
+        sh:nodeKind sh:IRI ;
+        sh:class memory:Session ;
+        sh:message "A parent session is an IRI typed memory:Session."@en ;
+    ] ;
+    sh:property [
+        sh:path memory:childSession ;
+        sh:nodeKind sh:IRI ;
+        sh:class memory:Session ;
+        sh:message "A child session is an IRI typed memory:Session."@en ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Session lineage must not contain cycles."@en ;
+        sh:prefixes memory:SessionLineagePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this (memory:parentSession|^memory:childSession)+ $this .
+            }
+        """ ;
+    ] .
+
 memory:SpawnTargetSessionShape
     a sh:NodeShape ;
     sh:targetSubjectsOf memory:episodeType ;
@@ -259,6 +304,24 @@ memory:SpawnTargetSessionShape
         [ sh:not [ sh:path memory:episodeType ; sh:hasValue memory:SpawnDecision ] ]
         [ sh:path memory:target ; sh:class memory:Session ]
     ) .
+
+memory:SpawnSessionLineageShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf memory:episodeType ;
+    rdfs:label "Spawn decision session lineage"@en ;
+    sh:message "A spawn decision's target is a child of the session that records the decision."@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes memory:SessionLineagePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this memory:episodeType memory:SpawnDecision ;
+                    memory:session ?parent ;
+                    memory:target ?child .
+                FILTER NOT EXISTS { ?child (memory:parentSession|^memory:childSession) ?parent }
+            }
+        """ ;
+    ] .
 
 memory:RouteTargetAgentShape
     a sh:NodeShape ;
