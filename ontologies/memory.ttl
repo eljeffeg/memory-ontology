@@ -1,5 +1,5 @@
-@prefix memory: <http://nova.dev/memory#> .
-@prefix temporal: <http://nova.dev/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -9,18 +9,18 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://nova.dev/memory#>
+<https://w3id.org/agent-memory/memory#>
     a owl:Ontology ;
     rdfs:label "Agent Memory Ontology"@en ;
     dcterms:title "Agent Memory Ontology"@en ;
     dcterms:description "Terms for session lineage and agent-memory records stored as temporal assertions."@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
-    owl:versionIRI <http://nova.dev/memory/0.3.0> ;
+    owl:versionIRI <https://w3id.org/agent-memory/memory/0.3.0> ;
     owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "memory" ;
-    vann:preferredNamespaceUri "http://nova.dev/memory#" ;
-    rdfs:seeAlso <http://nova.dev/temporal#> ;
+    vann:preferredNamespaceUri "https://w3id.org/agent-memory/memory#" ;
+    rdfs:seeAlso <https://w3id.org/agent-memory/temporal#> ;
     rdfs:comment "Valid time, transaction time, and supersession are temporal:validFrom, temporal:validUntil, temporal:validAt, temporal:recordedFrom, temporal:recordedUntil, temporal:recordedSequence, temporal:recordedUntilSequence, and temporal:supersedes. This vocabulary does not declare a second interval. The graph a proposition is about is temporal:scopeGraph. A proposition with no named domain graph uses temporal:DefaultGraph. Beliefs and proposals use the caller's domain graph. Episodes and procedures use temporal:DefaultGraph."@en ;
     rdfs:comment "A memory record is a temporal:TemporalAssertion that also carries memory:kind. A later record is a new resource. It points at the closed record with temporal:supersedes and names the clock it closes with temporal:closes. A world change closes temporal:ValidTime. A correction closes temporal:RecordedTime. Transaction time may be a native commit sequence instead of temporal:recordedFrom. The RDF form of that sequence is temporal:recordedSequence and temporal:recordedUntilSequence. A memory record must not carry temporal:validAt."@en ;
     skos:editorialNote "Alignments are rdfs:subPropertyOf only: memory:agent to prov:wasAttributedTo and dcterms:creator, memory:evidence to dcterms:references and prov:wasInfluencedBy, and memory:source to dcterms:source and prov:wasInfluencedBy. memory:TemporalAssertion is a subclass of prov:Entity and of temporal:TemporalAssertion. This file does not import PROV, Dublin Core, or OWL-Time, and it declares no owl:equivalentProperty."@en ;

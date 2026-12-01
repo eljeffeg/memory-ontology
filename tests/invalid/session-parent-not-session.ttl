@@ -1,5 +1,5 @@
 # expect: A parent session is an IRI typed memory:Session.
-@prefix memory: <http://nova.dev/memory#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix ex: <https://example.org/> .
 

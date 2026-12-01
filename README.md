@@ -8,15 +8,15 @@ These RDF vocabularies and SHACL shapes describe temporal assertions, agent memo
 
 | File | Purpose | Namespace |
 | --- | --- | --- |
-| [temporal.ttl](ontologies/temporal.ttl) | Valid time, recorded time, graph scope, and supersession for an assertion. | `http://nova.dev/temporal#` |
-| [temporal-shapes.shacl.ttl](ontologies/temporal-shapes.shacl.ttl) | SHACL constraints for temporal assertions. | `http://nova.dev/temporal#` |
-| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for sessions and their lineage, episodes, beliefs, procedures, proposals, retractions, and generated briefs. Uses the shared temporal vocabulary. | `http://nova.dev/memory#` |
-| [memory-shapes.shacl.ttl](ontologies/memory-shapes.shacl.ttl) | SHACL constraints for memory records and their relationships. | `http://nova.dev/memory#` |
-| [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `http://nova.dev/work#` |
-| [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `http://nova.dev/software#` |
+| [temporal.ttl](ontologies/temporal.ttl) | Valid time, recorded time, graph scope, and supersession for an assertion. | `https://w3id.org/agent-memory/temporal#` |
+| [temporal-shapes.shacl.ttl](ontologies/temporal-shapes.shacl.ttl) | SHACL constraints for temporal assertions. | `https://w3id.org/agent-memory/temporal#` |
+| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for sessions and their lineage, episodes, beliefs, procedures, proposals, retractions, and generated briefs. Uses the shared temporal vocabulary. | `https://w3id.org/agent-memory/memory#` |
+| [memory-shapes.shacl.ttl](ontologies/memory-shapes.shacl.ttl) | SHACL constraints for memory records and their relationships. | `https://w3id.org/agent-memory/memory#` |
+| [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `https://w3id.org/agent-memory/work#` |
+| [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `https://w3id.org/agent-memory/software#` |
 | [answer-evidence-shapes.ttl](ontologies/answer-evidence-shapes.ttl) | SHACL constraints for cited answer evidence and inferred-evidence derivations, not for the underlying domain data. | `http://nova.dev/ns/answer-evidence#` |
 
-The four ontology files include labels, definitions, and further modeling notes. They are versioned independently: `memory.ttl` is `0.3.0`; `temporal.ttl`, `work.ttl`, and `software.ttl` are `0.2.0`. The namespace IRIs identify vocabulary terms; they are not a guarantee that an ontology can be downloaded from those addresses.
+The four ontology files include labels, definitions, and further modeling notes. All four are at version `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag.
 
 ## Getting started
 
@@ -26,8 +26,8 @@ For example, a software change can address an issue and modify a file:
 
 ```turtle
 @prefix ex: <https://example.org/> .
-@prefix work: <http://nova.dev/work#> .
-@prefix software: <http://nova.dev/software#> .
+@prefix work: <https://w3id.org/agent-memory/work#> .
+@prefix software: <https://w3id.org/agent-memory/software#> .
 
 ex:issue-42 a software:Issue .
 ex:parser a software:SourceFile ;
@@ -79,9 +79,9 @@ Curated knowledge from outside memory, such as published reports or third-party 
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix temporal: <http://nova.dev/temporal#> .
-@prefix memory: <http://nova.dev/memory#> .
-@prefix work: <http://nova.dev/work#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
+@prefix work: <https://w3id.org/agent-memory/work#> .
 @prefix ex: <https://example.org/> .
 
 ex:report-123 a work:Document ;

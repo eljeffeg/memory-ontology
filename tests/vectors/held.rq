@@ -12,8 +12,8 @@
 #
 # A case with no vec:recordedAsOf uses everything recorded.
 
-PREFIX temporal: <http://nova.dev/temporal#>
-PREFIX memory:   <http://nova.dev/memory#>
+PREFIX temporal: <https://w3id.org/agent-memory/temporal#>
+PREFIX memory:   <https://w3id.org/agent-memory/memory#>
 PREFIX vec:      <https://example.org/vectors#>
 
 SELECT ?case ?record (MIN(?seenEnd) AS ?end)

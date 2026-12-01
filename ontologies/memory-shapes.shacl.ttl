@@ -1,5 +1,5 @@
-@prefix memory: <http://nova.dev/memory#> .
-@prefix temporal: <http://nova.dev/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -252,7 +252,7 @@ memory:ActionDecisionPolicyShape
 memory:SessionLineagePrefixes
     sh:declare [
         sh:prefix "memory" ;
-        sh:namespace "http://nova.dev/memory#"^^xsd:anyURI ;
+        sh:namespace "https://w3id.org/agent-memory/memory#"^^xsd:anyURI ;
     ] .
 
 memory:SessionLineageShape
@@ -478,7 +478,7 @@ memory:BriefShapePrefixes
         sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
     ] , [
         sh:prefix "memory" ;
-        sh:namespace "http://nova.dev/memory#"^^xsd:anyURI ;
+        sh:namespace "https://w3id.org/agent-memory/memory#"^^xsd:anyURI ;
     ] .
 
 memory:TopicTagOnlyOnBriefShape

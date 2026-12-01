@@ -1,5 +1,5 @@
 # expect: A session has at most one parent session.
-@prefix memory: <http://nova.dev/memory#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
 @prefix ex: <https://example.org/> .
 
 ex:parent-1 a memory:Session ; memory:childSession ex:child .
