@@ -1,0 +1,16 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix temporal: <http://nova.dev/temporal#> .
+@prefix memory: <http://nova.dev/memory#> .
+@prefix ex: <https://example.org/> .
+
+ex:parent a memory:Session ; memory:childSession ex:child .
+ex:child a memory:Session .
+ex:evidence a temporal:TemporalAssertion ;
+    rdf:subject ex:alice ; rdf:predicate ex:said ; rdf:object ex:work ;
+    memory:kind memory:Episode ; temporal:validFrom "2026-11-01T10:00:00Z"^^xsd:dateTimeStamp .
+ex:decision a temporal:TemporalAssertion ;
+    rdf:subject ex:work ; rdf:predicate ex:assignedTo ; rdf:object ex:child ;
+    memory:kind memory:Episode ; memory:episodeType memory:SpawnDecision ;
+    memory:session ex:parent ; memory:target ex:child ; memory:evidence ex:evidence ;
+    temporal:validFrom "2026-11-01T10:05:00Z"^^xsd:dateTimeStamp .

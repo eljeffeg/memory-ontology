@@ -1,0 +1,6 @@
+# expect: A session with lineage is typed memory:Session.
+# expect: A child session is an IRI typed memory:Session.
+@prefix memory: <http://nova.dev/memory#> .
+@prefix ex: <https://example.org/> .
+
+ex:parent a memory:Session ; memory:childSession ex:child .
