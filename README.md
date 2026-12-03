@@ -79,11 +79,11 @@ ex:conflict-1 a memory:Conflict ;
     memory:resolvedBy ex:belief-3 .
 ```
 
-Whether two records disagree depends on the predicate. A single-valued predicate, such as a status, holds one value at a time. A new value should close the open one with `temporal:supersedes`, and two open values are a conflict. A multi-valued predicate, such as a tag or an assignee list, accumulates: a new value sits beside the old ones, and nothing is closed. These vocabularies declare no `owl:FunctionalProperty`, so the application decides which predicates are single-valued, for example with a memory policy.
+Whether two records disagree depends on the predicate. A single-valued predicate, such as a status, holds one value at a time. A new value should close the open one with `temporal:supersedes`, and two open values are a conflict. A multi-valued predicate, such as a tag or a related issue, accumulates: a new value sits beside the old ones, and nothing is closed. These vocabularies declare no `owl:FunctionalProperty`, so the application decides which predicates are single-valued, for example with a memory policy.
 
 ### Erasure
 
-Supersession, correction, closure, and retraction keep history: the closed record stays in the store, and a query at an earlier recorded time still sees it. Removing data for privacy or a legal request is a different operation. Erasure deletes the record, its reified triple, its evidence links, and any copies in briefs. It leaves no closing record that restates what was removed. These vocabularies do not model erasure. The store does it outside the record history and keeps its own audit of the deletion.
+Supersession, correction, closure, and retraction keep history: the closed record stays in the store, and a query at an earlier recorded time still sees it. Removing data for privacy or a legal request is a different operation. Erasure deletes the record, its reified triple, its evidence links, any copies in briefs, and any conflict that names it. A conflict left naming fewer than two records is deleted too. It leaves no closing record that restates what was removed. These vocabularies do not model erasure. The store does it outside the record history and keeps its own audit of the deletion.
 
 ### Partial use
 
