@@ -15,7 +15,7 @@ These RDF vocabularies and SHACL shapes describe temporal assertions, agent memo
 | [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `https://w3id.org/agent-memory/work#` |
 | [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `https://w3id.org/agent-memory/software#` |
 
-The four ontology files include labels, definitions, and further modeling notes. `memory.ttl` is at version `0.4.0`, and the other three are at `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag.
+The four ontology files include labels, definitions, and further modeling notes. `memory.ttl` is at version `0.4.0`, and the other three are at `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag. After the checks pass on `main`, CI tags `v<version>` from the highest `owl:versionInfo` if that tag does not exist yet.
 
 ## Getting started
 
