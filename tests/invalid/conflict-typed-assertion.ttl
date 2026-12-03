@@ -1,0 +1,31 @@
+# A conflict is an audit record, not a temporal assertion, and needs a type and a time.
+# expect: A conflict is not a temporal assertion.
+# expect: detectedAt is one xsd:dateTimeStamp.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
+@prefix memory: <https://w3id.org/agent-memory/memory#> .
+@prefix ex: <https://example.org/> .
+
+ex:episode-1 a temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:alice ex:said ex:release-planned )>> ;
+    memory:kind memory:Episode ;
+    memory:role memory:User ;
+    temporal:validFrom "2026-11-01T10:00:00Z"^^xsd:dateTimeStamp .
+
+ex:belief-1 a temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:release ex:status ex:planned )>> ;
+    memory:kind memory:Belief ;
+    memory:evidence ex:episode-1 ;
+    temporal:validFrom "2026-11-01T12:00:00Z"^^xsd:dateTimeStamp .
+
+ex:belief-2 a temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:release ex:status ex:cancelled )>> ;
+    memory:kind memory:Belief ;
+    memory:evidence ex:episode-1 ;
+    temporal:validFrom "2026-11-01T13:00:00Z"^^xsd:dateTimeStamp .
+
+ex:conflict-1 a memory:Conflict , temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:belief-1 ex:disagrees ex:belief-2 )>> ;
+    temporal:validFrom "2026-11-01T13:00:01Z"^^xsd:dateTimeStamp ;
+    memory:conflictsWith ex:belief-1 , ex:belief-2 .

@@ -469,6 +469,56 @@ memory:BriefPropositionShape
         """ ;
     ] .
 
+memory:ConflictShape
+    a sh:NodeShape ;
+    sh:targetClass memory:Conflict ;
+    sh:targetSubjectsOf memory:conflictsWith , memory:detectedAt , memory:resolvedBy ;
+    rdfs:label "Conflict"@en ;
+    rdfs:comment "A conflict is typed memory:Conflict, names at least two records, and has one detection time. It is not a temporal assertion. A resolution supersedes at least one of the conflicting records."@en ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue memory:Conflict ;
+        sh:message "A resource with conflictsWith, detectedAt, or resolvedBy is typed memory:Conflict."@en ;
+    ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:not [ sh:in ( temporal:TemporalAssertion ) ] ;
+        sh:message "A conflict is not a temporal assertion."@en ;
+    ] ;
+    sh:property [
+        sh:path memory:conflictsWith ;
+        sh:minCount 2 ;
+        sh:class temporal:TemporalAssertion ;
+        sh:message "A conflict names at least two temporal assertions."@en ;
+    ] ;
+    sh:property [
+        sh:path memory:detectedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:message "detectedAt is one xsd:dateTimeStamp."@en ;
+    ] ;
+    sh:property [
+        sh:path memory:resolvedBy ;
+        sh:maxCount 1 ;
+        sh:class temporal:TemporalAssertion ;
+        sh:message "resolvedBy is at most one temporal assertion."@en ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The record that resolves a conflict supersedes one of the conflicting records."@en ;
+        sh:prefixes memory:BriefShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this memory:resolvedBy ?resolution .
+                FILTER NOT EXISTS {
+                    $this memory:conflictsWith ?record .
+                    ?resolution <https://w3id.org/agent-memory/temporal#supersedes> ?record .
+                }
+            }
+        """ ;
+    ] .
+
 memory:BriefShapePrefixes
     sh:declare [
         sh:prefix "rdf" ;

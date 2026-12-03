@@ -15,15 +15,15 @@
     dcterms:title "Agent Memory Ontology"@en ;
     dcterms:description "Terms for session lineage and agent-memory records stored as temporal assertions."@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
-    owl:versionIRI <https://w3id.org/agent-memory/memory/0.3.0> ;
-    owl:versionInfo "0.3.0" ;
+    owl:versionIRI <https://w3id.org/agent-memory/memory/0.4.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "memory" ;
     vann:preferredNamespaceUri "https://w3id.org/agent-memory/memory#" ;
     rdfs:seeAlso <https://w3id.org/agent-memory/temporal#> ;
     rdfs:comment "Valid time, transaction time, and supersession are temporal:validFrom, temporal:validUntil, temporal:validAt, temporal:recordedFrom, temporal:recordedUntil, temporal:recordedSequence, temporal:recordedUntilSequence, and temporal:supersedes. This vocabulary does not declare a second interval. The graph a proposition is about is temporal:scopeGraph. A proposition with no named domain graph uses temporal:DefaultGraph. Beliefs and proposals use the caller's domain graph. Episodes and procedures use temporal:DefaultGraph."@en ;
     rdfs:comment "A memory record is a temporal:TemporalAssertion that also carries memory:kind. A later record is a new resource. It points at the closed record with temporal:supersedes and names the clock it closes with temporal:closes. A world change closes temporal:ValidTime. A correction closes temporal:RecordedTime. Transaction time may be a native commit sequence instead of temporal:recordedFrom. The RDF form of that sequence is temporal:recordedSequence and temporal:recordedUntilSequence. A memory record must not carry temporal:validAt."@en ;
-    skos:editorialNote "Alignments are rdfs:subPropertyOf only: memory:agent to prov:wasAttributedTo and dcterms:creator, memory:evidence to dcterms:references and prov:wasInfluencedBy, and memory:source to dcterms:source and prov:wasInfluencedBy. memory:TemporalAssertion is a subclass of prov:Entity and of temporal:TemporalAssertion. This file does not import PROV, Dublin Core, or OWL-Time, and it declares no owl:equivalentProperty."@en ;
+    skos:editorialNote "Alignments are rdfs:subPropertyOf only: memory:agent to prov:wasAttributedTo and dcterms:creator, memory:evidence to dcterms:references and prov:wasInfluencedBy, and memory:source to dcterms:source and prov:wasInfluencedBy. memory:TemporalAssertion is a subclass of prov:Entity and of temporal:TemporalAssertion. memory:Conflict is a subclass of prov:Entity. memory:detectedAt is a subproperty of prov:generatedAtTime. This file does not import PROV, Dublin Core, or OWL-Time, and it declares no owl:equivalentProperty."@en ;
     skos:editorialNote "temporal:supersedes is not a revised version of a record: a retraction closes a record. memory:lexical is not dcterms:description. memory:owner is not dcterms:creator or prov:wasAttributedTo. memory:policy is not dcterms:conformsTo and not prov:hadPlan. memory:session is not prov:wasGeneratedBy."@en ;
     skos:editorialNote "OWL-Time can be derived from the endpoint literals. Instant nodes are not stored. rdf:reifies is RDF 1.2, and some stores do not implement it yet. Such a store may instead put rdf:subject, rdf:predicate, and rdf:object on the record. The shapes accept either form, but not both on one record. This vocabulary defines no other reification predicate."@en ;
     skos:editorialNote "A policy resource may be typed prov:Plan. This vocabulary does not require that type. memory:Session is not a prov:Activity. Kinds are objects of memory:kind. They are not a SKOS hierarchy and not subclasses of prov:Entity."@en ;
@@ -382,6 +382,41 @@ memory:ActionDecision
     skos:prefLabel "Action decision"@en ;
     skos:definition "A decision to take an action with effects outside memory."@en ;
     rdfs:comment "memory:target names the action. memory:policy names the policy that allowed it, and is required. A tool episode that reports the result cites this decision with memory:evidence."@en .
+
+# Conflicts between records; an audit trail, not a memory record.
+memory:Conflict
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Conflict"@en ;
+    skos:definition "A detected disagreement between two or more records, kept as an audit trail."@en ;
+    rdfs:comment "A conflict is not a temporal assertion and has no memory:kind. It reifies no triple and closes nothing. It names the records that disagree, when the disagreement was found, and optionally the closing record that settled it. Records that disagree may stay open together: detecting a conflict does not choose between them. Resolving one is an ordinary supersession, correction, or retraction, which memory:resolvedBy then names."@en .
+
+memory:conflictsWith
+    a owl:ObjectProperty ;
+    rdfs:label "conflicts with"@en ;
+    skos:definition "A record that takes part in a conflict."@en ;
+    memory:factReading "A conflict involves Record."@en ;
+    rdfs:comment "A conflict names at least two records."@en ;
+    rdfs:domain memory:Conflict ;
+    rdfs:range temporal:TemporalAssertion .
+
+memory:detectedAt
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf prov:generatedAtTime ;
+    rdfs:label "detected at"@en ;
+    skos:definition "When a conflict was found."@en ;
+    memory:factReading "A conflict was detected at Time."@en ;
+    rdfs:domain memory:Conflict ;
+    rdfs:range xsd:dateTimeStamp .
+
+memory:resolvedBy
+    a owl:ObjectProperty ;
+    rdfs:label "resolved by"@en ;
+    skos:definition "The closing record that settled a conflict."@en ;
+    memory:factReading "A conflict was resolved by Record."@en ;
+    rdfs:comment "The object supersedes at least one record the conflict names, with temporal:supersedes. An open conflict omits this property."@en ;
+    rdfs:domain memory:Conflict ;
+    rdfs:range temporal:TemporalAssertion .
 
 # Typed generated documents; narrative and provenance are stored separately.
 memory:Brief

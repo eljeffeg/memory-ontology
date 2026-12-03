@@ -30,3 +30,28 @@ jobs:
         run: '"$JENA_HOME/bin/riot" --validate ontologies/*.ttl'
       - name: Run the SHACL fixtures and the bitemporal cases
         run: tests/run.sh
+
+  # After main passes, tag v<highest owl:versionInfo> if that tag is new,
+  # so the w3id version IRIs resolve without a manual step.
+  tag:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag the ontology release
+        run: |
+          version=$(grep -ho 'owl:versionInfo "[^"]*"' ontologies/*.ttl | cut -d'"' -f2 | sort -V | tail -1)
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "Ontology $version"
+          git push origin "$tag"

@@ -10,12 +10,12 @@ These RDF vocabularies and SHACL shapes describe temporal assertions, agent memo
 | --- | --- | --- |
 | [temporal.ttl](ontologies/temporal.ttl) | Valid time, recorded time, graph scope, and supersession for an assertion. | `https://w3id.org/agent-memory/temporal#` |
 | [temporal-shapes.shacl.ttl](ontologies/temporal-shapes.shacl.ttl) | SHACL constraints for temporal assertions. | `https://w3id.org/agent-memory/temporal#` |
-| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for sessions and their lineage, episodes, beliefs, procedures, proposals, retractions, and generated briefs. Uses the shared temporal vocabulary. | `https://w3id.org/agent-memory/memory#` |
+| [memory.ttl](ontologies/memory.ttl) | Memory-specific terms for sessions and their lineage, episodes, beliefs, procedures, proposals, retractions, conflicts, and generated briefs. Uses the shared temporal vocabulary. | `https://w3id.org/agent-memory/memory#` |
 | [memory-shapes.shacl.ttl](ontologies/memory-shapes.shacl.ttl) | SHACL constraints for memory records and their relationships. | `https://w3id.org/agent-memory/memory#` |
 | [work.ttl](ontologies/work.ttl) | General vocabulary for agents, artifacts, work items, changes, and topics. | `https://w3id.org/agent-memory/work#` |
 | [software.ttl](ontologies/software.ttl) | Software-specific terms, including repositories, source files, issues, commits, and dependencies. Builds on the work vocabulary. | `https://w3id.org/agent-memory/software#` |
 
-The four ontology files include labels, definitions, and further modeling notes. All four are at version `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag.
+The four ontology files include labels, definitions, and further modeling notes. `memory.ttl` is at version `0.4.0`, and the other three are at `0.3.0`. The namespace IRIs resolve through [w3id.org](https://w3id.org/agent-memory/): browsers get the documentation, and RDF clients asking for Turtle get the ontology file. Version IRIs such as `https://w3id.org/agent-memory/memory/0.3.0` resolve to the file at that release tag. After the checks pass on `main`, CI tags `v<version>` from the highest `owl:versionInfo` if that tag does not exist yet.
 
 ## Getting started
 
@@ -67,6 +67,23 @@ ex:price-end a temporal:TemporalAssertion , temporal:Closure ;
 ```
 
 `temporal:validUntil` and `temporal:recordedUntil` on the earlier record are stored copies of an end, derived from the closing record. A query as of recorded time *t* takes ends only from closing records recorded at or before *t*, and ignores a stored copy whose closing record was recorded after *t*. Otherwise a knowledge cut taken before the close was recorded would see the close. See `tests/valid/supersession-closes-valid-time.ttl`, `correction-closes-recorded-time.ttl`, `retraction-closes-recorded-time.ttl`, `domain-closure-ends-valid-time.ttl`, and the other `domain-*` fixtures.
+
+### Conflicts
+
+When two open records disagree, a store may keep both and record a `memory:Conflict`. The conflict names the records with `memory:conflictsWith` and gives the time it was found with `memory:detectedAt`. It is an audit record, not a temporal assertion, so it carries no `memory:kind` and no reified triple. Finding a conflict does not choose between the records. Resolve it with an ordinary supersession, correction, or retraction, and name that closing record with `memory:resolvedBy`. The shapes check that the resolution supersedes one of the conflicting records.
+
+```turtle
+ex:conflict-1 a memory:Conflict ;
+    memory:conflictsWith ex:belief-1 , ex:belief-2 ;
+    memory:detectedAt "2026-11-01T13:00:01Z"^^xsd:dateTimeStamp ;
+    memory:resolvedBy ex:belief-3 .
+```
+
+Whether two records disagree depends on the predicate. A single-valued predicate, such as a status, holds one value at a time. A new value should close the open one with `temporal:supersedes`, and two open values are a conflict. A multi-valued predicate, such as a tag or a related issue, accumulates: a new value sits beside the old ones, and nothing is closed. These vocabularies declare no `owl:FunctionalProperty`, so the application decides which predicates are single-valued, for example with a memory policy.
+
+### Erasure
+
+Supersession, correction, closure, and retraction keep history: the closed record stays in the store, and a query at an earlier recorded time still sees it. Removing data for privacy or a legal request is a different operation. Erasure deletes the record, its reified triple, its evidence links, any copies in briefs, and any conflict that names it. A conflict left naming fewer than two records is deleted too. It leaves no closing record that restates what was removed. These vocabularies do not model erasure. The store does it outside the record history and keeps its own audit of the deletion.
 
 ### Partial use
 
