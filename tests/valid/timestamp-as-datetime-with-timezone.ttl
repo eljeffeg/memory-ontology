@@ -1,0 +1,13 @@
+# A store such as Oxigraph hands xsd:dateTimeStamp back as xsd:dateTime. With a
+# timezone the value is the same instant, so it conforms.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix temporal: <https://w3id.org/agent-memory/temporal#> .
+@prefix ex: <https://example.org/> .
+
+ex:price-1 a temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:widget ex:price 12 )>> ;
+    prov:wasAttributedTo ex:clerk ;
+    temporal:validFrom "2026-11-01T00:00:00Z"^^xsd:dateTime ;
+    temporal:recordedFrom "2026-11-01T10:00:00+01:00"^^xsd:dateTime .

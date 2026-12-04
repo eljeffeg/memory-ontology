@@ -44,6 +44,15 @@ temporal:ClosureShape
     sh:property [ sh:path rdf:object ; sh:maxCount 0 ; sh:message "A closure reifies no triple."@en ] ;
     sh:property [ sh:path temporal:closes ; sh:minCount 1 ; sh:message "A closure names the clock it closes."@en ] .
 
+temporal:TimestampShape
+    a sh:NodeShape ;
+    rdfs:label "Timestamp shape"@en ;
+    rdfs:comment "Write times as xsd:dateTimeStamp. An xsd:dateTime that carries a timezone names the same instant and is accepted, because some stores, Oxigraph among them, return a dateTimeStamp typed as xsd:dateTime. The two are different RDF terms, so compare times by value with <, = or <=, and do not join on the literal or use sameTerm."@en ;
+    sh:or (
+        [ sh:datatype xsd:dateTimeStamp ]
+        [ sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ]
+    ) .
+
 temporal:TemporalAssertionShape
     a sh:NodeShape ;
     sh:targetClass temporal:TemporalAssertion ;
@@ -53,7 +62,7 @@ temporal:TemporalAssertionShape
     sh:property [
         sh:path temporal:validFrom ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "validFrom is one xsd:dateTimeStamp."@en ;
     ] ;
     sh:property [
@@ -65,13 +74,13 @@ temporal:TemporalAssertionShape
     sh:property [
         sh:path temporal:validUntil ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "validUntil is an xsd:dateTimeStamp."@en ;
     ] ;
     sh:property [
         sh:path temporal:validAt ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "validAt is one xsd:dateTimeStamp."@en ;
     ] ;
     sh:xone (
@@ -118,7 +127,7 @@ temporal:TemporalAssertionShape
     sh:property [
         sh:path temporal:recordedFrom ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "recordedFrom is an optional xsd:dateTimeStamp."@en ;
     ] ;
     sh:property [
@@ -130,7 +139,7 @@ temporal:TemporalAssertionShape
     sh:property [
         sh:path temporal:recordedUntil ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "recordedUntil is an xsd:dateTimeStamp."@en ;
     ] ;
     sh:property [

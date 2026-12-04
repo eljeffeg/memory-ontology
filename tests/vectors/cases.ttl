@@ -241,3 +241,14 @@ vec:case-41 a vec:Case ;
     vec:validAt "2027-01-25T00:00:00Z"^^xsd:dateTimeStamp ;
     vec:expect ex:v2 , ex:v3 , ex:v12 ;
     vec:expectEnd [ vec:record ex:v12 ; vec:end "2027-02-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+
+vec:case-42 a vec:Case ;
+    rdfs:label "a closure without validFrom that closes recorded time removes the belief once recorded" ;
+    vec:validAt "2035-06-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    vec:expect ex:v2 , ex:v3 , ex:v13 , ex:v14 , ex:v15 , ex:v16 .
+
+vec:case-43 a vec:Case ;
+    rdfs:label "a cut before that closure was recorded still holds the belief" ;
+    vec:validAt "2035-06-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    vec:recordedAsOf "2035-01-15T00:00:00Z"^^xsd:dateTimeStamp ;
+    vec:expect ex:v2 , ex:v3 , ex:v13 , ex:v14 , ex:v15 , ex:v16 , ex:v18 .

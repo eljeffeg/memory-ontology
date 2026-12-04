@@ -495,7 +495,7 @@ memory:ConflictShape
         sh:path memory:detectedAt ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:datatype xsd:dateTimeStamp ;
+        sh:node temporal:TimestampShape ;
         sh:message "detectedAt is one xsd:dateTimeStamp."@en ;
     ] ;
     sh:property [

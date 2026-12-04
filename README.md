@@ -57,7 +57,7 @@ A record is never ended by editing it. A new record points at it with `temporal:
 
 A domain record that supersedes and carries no `temporal:closes` is a supersession. A closure and a memory record must name the clock. Domain records and memory records may both carry a correction.
 
-A closure is typed both `temporal:TemporalAssertion` and `temporal:Closure`, because SHACL reads asserted types only. Do not restate the old triple to end it: that would assert the triple again.
+A closure is typed both `temporal:TemporalAssertion` and `temporal:Closure`, because SHACL reads asserted types only. A closure of recorded time needs no `temporal:validFrom`; a memory record, including a retraction, still carries one. Do not restate the old triple to end it: that would assert the triple again.
 
 ```turtle
 ex:price-end a temporal:TemporalAssertion , temporal:Closure ;
@@ -122,7 +122,7 @@ Not every tool use is a decision. A read-only call, such as a search or fetch, i
 
 Load `temporal-shapes.shacl.ttl` to check temporal assertions. To check memory records, load **both** temporal and memory shape files: the memory shapes do not invoke the temporal shapes automatically. Include referenced records in the validation data when checking relationships such as evidence and supersession. A decision's target needs its type in the data: a `prov:Agent` for a route and a `memory:Session` for a spawn. If the type is missing, the decision fails validation.
 
-SHACL validation is not a substitute for all application checks. For example, the temporal shapes cannot require the object of `rdf:reifies` to be a triple term, and timestamp comparisons depend on validator support for `xsd:dateTimeStamp`. Nova does not run the temporal and memory shapes on its memory write path. See the comments in each shape file for further limits.
+SHACL validation is not a substitute for all application checks. For example, the temporal shapes cannot require the object of `rdf:reifies` to be a triple term, and timestamp comparisons depend on validator support for `xsd:dateTimeStamp`. A timestamp may be an `xsd:dateTimeStamp` or an `xsd:dateTime` with a timezone, because some stores, such as Oxigraph, return the first as the second. Compare timestamps by value with `<`, `<=`, or `=`, not with `sameTerm` or a join on the literal. Nova does not run the temporal and memory shapes on its memory write path. See the comments in each shape file for further limits.
 
 `tests/run.sh` checks the temporal and memory shapes against the fixtures in `tests/valid` (must conform) and `tests/invalid` (must fail with the messages each file lists). It also runs the bitemporal cases in `tests/vectors`: a query that reads ends from closing records must return the expected beliefs for each valid time and recorded-time cut. It needs Apache Jena on `PATH`, or `JENA_HOME` set, from a release that reads RDF 1.2 triple terms (tested with 6.3.0 on Java 21).
 
