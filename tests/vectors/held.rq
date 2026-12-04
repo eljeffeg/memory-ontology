@@ -6,8 +6,9 @@
 # A closing record is one that points at the belief with temporal:supersedes.
 # The cut sees it when it was recorded at or before ?r. It removes the belief
 # when it closes recorded time, or when it closes valid time and its own
-# temporal:validFrom, which is the belief's end, is at or before ?t. A record
-# that supersedes and names no clock closes valid time. A stored
+# temporal:validFrom, which is the belief's end, is at or before ?t. A close of
+# recorded time needs no temporal:validFrom. A record that supersedes and names
+# no clock closes valid time. A stored
 # temporal:validUntil or temporal:recordedUntil on the belief is never read.
 #
 # A case with no vec:recordedAsOf uses everything recorded.
@@ -29,10 +30,10 @@ WHERE {
 
   FILTER NOT EXISTS {
     ?closing temporal:supersedes ?record ;
-             temporal:recordedFrom ?closedAt ;
-             temporal:validFrom ?closingFrom .
+             temporal:recordedFrom ?closedAt .
     FILTER (!bound(?r) || ?closedAt <= ?r)   # the cut sees the closing record
     OPTIONAL { ?closing temporal:closes ?named }
+    OPTIONAL { ?closing temporal:validFrom ?closingFrom }
     BIND (COALESCE(?named, temporal:ValidTime) AS ?clock)
     FILTER (?clock = temporal:RecordedTime
             || (?clock = temporal:ValidTime && ?closingFrom <= ?t))

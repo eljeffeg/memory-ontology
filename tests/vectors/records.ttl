@@ -8,7 +8,7 @@
 
 # Records for the bitemporal conformance cases in cases.ttl.
 #
-# Seventeen beliefs (ex:v1 to ex:v17) and the records that close them. A close
+# Eighteen beliefs (ex:v1 to ex:v18) and the records that close them. A close
 # with a successor is the successor belief itself. A close with no successor is
 # a memory:Retraction, typed temporal:Closure, which reifies no triple. Every
 # closing record has its own temporal:recordedFrom, which is what a knowledge
@@ -151,6 +151,13 @@ ex:v17 a temporal:TemporalAssertion ;
     temporal:validFrom "2031-01-01T00:00:00Z"^^xsd:dateTimeStamp ;
     temporal:recordedFrom "2031-01-01T00:00:00Z"^^xsd:dateTimeStamp .
 
+ex:v18 a temporal:TemporalAssertion ;
+    rdf:reifies <<( ex:barometer rdfs:subClassOf ex:camera )>> ;
+    memory:kind memory:Belief ;
+    memory:evidence ex:review ;
+    temporal:validFrom "2035-01-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    temporal:recordedFrom "2035-01-01T00:00:00Z"^^xsd:dateTimeStamp .
+
 # Closes with no successor.
 
 # v1 was recorded with its end already known.
@@ -251,3 +258,11 @@ ex:x-c12 a temporal:TemporalAssertion , temporal:Closure ;
     temporal:closes temporal:ValidTime ;
     temporal:validFrom "2031-09-01T00:00:00Z"^^xsd:dateTimeStamp ;
     temporal:recordedFrom "2031-04-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+# v18 was a mistake; recorded 2035-02-01T00:00:00Z. A domain closure, not a
+# memory record, so it closes recorded time without a temporal:validFrom.
+ex:x-c13 a temporal:TemporalAssertion , temporal:Closure ;
+    prov:wasAttributedTo ex:curator ;
+    temporal:supersedes ex:v18 ;
+    temporal:closes temporal:RecordedTime ;
+    temporal:recordedFrom "2035-02-01T00:00:00Z"^^xsd:dateTimeStamp .
