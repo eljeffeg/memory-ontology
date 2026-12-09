@@ -126,6 +126,25 @@ SHACL validation is not a substitute for all application checks. For example, th
 
 `tests/run.sh` checks the temporal and memory shapes against the fixtures in `tests/valid` (must conform) and `tests/invalid` (must fail with the messages each file lists). It also runs the bitemporal cases in `tests/vectors`: a query that reads ends from closing records must return the expected beliefs for each valid time and recorded-time cut. It needs Apache Jena on `PATH`, or `JENA_HOME` set, from a release that reads RDF 1.2 triple terms (tested with 6.3.0 on Java 21).
 
+## Research and design references
+
+### Can LLM Agents Organize Their Own Memory?
+
+Zichuan Fu, Junjia Qi, Wenlin Zhang, Yimin Deng, Shirong Wang, Jinyang Li, Xian Wu, and Xiangyu Zhao. 2026. [arXiv:2611.11929](https://arxiv.org/abs/2611.11929). Reference code: [SoMem](https://github.com/Qi202/SoMem).
+
+SoMem organizes memory as linked documents and links generated summaries back to the original interactions. The ontology expresses a similar distinction in RDF: source interactions are `memory:Episode` records, generated summaries are `memory:Brief` records, and proposed claims are `memory:Proposal` records rather than `memory:Belief` records. A belief cites source episodes through `memory:evidence`, not generated briefs.
+
+### Temporal RDF research
+
+- Boris Motik. [*Representing and Querying Validity Time in RDF and OWL: A Logic-Based Approach*](https://doi.org/10.1016/j.websem.2011.11.004). *Journal of Web Semantics* 12, 2012. A reference for validity intervals on RDF facts. This ontology represents half-open valid-time intervals explicitly and tracks recorded time separately; it does not adopt the paper’s query or entailment procedures.
+- Oleksandra Bruns, Jörg Waitelonis, Jeff Z. Pan, and Harald Sack. [*Temporal Modelling in Cultural Heritage Knowledge Graphs: Use Cases, Requirements, Evaluation, and Decision Support*](https://doi.org/10.4230/TGDK.4.1.2). *Transactions on Graph Data and Knowledge* 4(1), 2026. Compares grouping statements by time with annotating individual statements. This ontology puts time and provenance on individual assertion records.
+
+### Project influences and standards
+
+- [Open Knowledge Format (OKF)](https://okf.md/) informed typed briefs and navigable links between documents. The ontology represents briefs in RDF, not as an OKF bundle.
+- [Narrative Goldmine](https://narrativegoldmine.com/data/) informed the separation of readable, generated briefs from structured provenance. Briefs can point readers to source material but are not themselves evidence for beliefs.
+- W3C’s [RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/), [PROV-O](https://www.w3.org/TR/prov-o/), and [SHACL](https://www.w3.org/TR/shacl/) provide the basis for triple terms and reification, provenance, and validation, respectively.
+
 ## License
 
 The ontologies, shapes, and documentation are licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). See [LICENSE](LICENSE).
